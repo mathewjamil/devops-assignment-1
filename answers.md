@@ -173,3 +173,89 @@ Hit:4 http://pk.archive.ubuntu.com/ubuntu resolute-backports InRelease
 
 Explanation:
 Using `sudo` for single commands limits elevated privileges only to the specific command that needs them, reducing the risk of accidental system-wide damage or unauthorized changes compared to staying logged in as `root`.
+# Part 3: Git and GitHub
+
+## Part 3, Task 1
+Commands:
+cd ~/devops-assignment-1
+git init
+git config user.name
+git config user.email
+
+Output:
+Reinitialized existing Git repository in /home/mathew_vbox/devops-assignment-1/.git/
+Mathew jamil
+mathewjamil65@gmail.com
+
+Explanation:
+`git init` initializes the Git repository in `devops-assignment-1`, while `git config user.name` and `git config user.email` show the author name and email recorded on commits.
+
+## Part 3, Task 2
+Commands:
+printf "*.log\ntmp/\n.env\n" > .gitignore
+touch README.md answers.md server.log .env
+mkdir -p tmp
+touch tmp/temp.txt
+git status
+git add README.md answers.md .gitignore screenshots/
+git commit -m "Configure gitignore and core repo files"
+
+Output:
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	new file:   .gitignore
+	new file:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	answers..md
+
+[main b5bec68] Configure gitignore and core repo files
+ 2 files changed, 10 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+
+Explanation:
+Adding `*.log`, `tmp/`, and `.env` to `.gitignore` ignores `server.log`, `tmp/`, and `.env` so they do not show up in `git status` before staging and committing the tracked files.
+
+## Part 3, Task 3
+Commands:
+echo "DevOps Assignment 1 Repository" >> README.md
+git status
+git add README.md
+git status
+git commit -m "Update README in Part 3"
+
+Output:
+Changes not staged for commit:
+	modified:   README.md
+
+Changes to be committed:
+	modified:   README.md
+
+[main c6ad1ce] Update README in Part 3
+ 1 file changed, 1 insertion(+)
+
+Explanation:
+Editing `README.md` places the change in the working directory; `git add README.md` moves it to the staging area; and `git commit` saves it into the repository.
+
+## Part 3, Task 4
+Commands:
+git branch -M main
+git remote add origin git@github.com:mathewjamil/devops-assignment-1.git
+git push -u origin main
+git remote -v
+git log --oneline
+
+Output:
+origin	git@github.com:mathewjamil/devops-assignment-1.git (fetch)
+origin	git@github.com:mathewjamil/devops-assignment-1.git (push)
+c6ad1ce (HEAD -> main) Update README in Part 3
+b5bec68 Configure gitignore and core repo files
+dd43811 Complete Part 2: Linux command line
+84de634 Add Part 2 Task 2 screenshot
+e649481 Completed part 1 devops concepts
+
+Explanation:
+The empty GitHub repository is added as `origin` using SSH, pushed to `main` with `-u`, and verified with `git remote -v` and `git log --oneline` showing five commits across the assignment parts.
