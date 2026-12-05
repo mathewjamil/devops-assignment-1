@@ -350,3 +350,38 @@ Closed Issue Link: https://github.com/mathewjamil/devops-assignment-1/issues/1 (
 
 Explanation:
 Created GitHub Issue #1 titled "Add Part 6 notes" with the `documentation` label and closed it automatically by pushing a commit to `main` whose message contained `Closes #1`[cite: 8].
+# Part 5: Services, Environment Variables and SSH
+
+## Part 5, Task 1
+Commands:
+sudo apt update && sudo apt install -y apache2
+sudo systemctl status apache2 --no-pager
+sudo systemctl stop apache2
+sudo systemctl is-active apache2 || true
+sudo systemctl status apache2 --no-pager
+sudo systemctl start apache2
+sudo systemctl enable apache2
+systemctl is-enabled apache2
+sudo journalctl -u apache2 --since today --no-pager
+
+Screenshots:
+![Part 5 Task 1 - Stopped](screenshots/p5t1_stopped.png)
+![Part 5 Task 1 - Enabled and Logs](screenshots/p5t1.png)
+
+Explanation:
+`systemctl start` starts the `apache2` service immediately in the current running session, whereas `systemctl enable` configures `apache2` so it starts automatically on subsequent system boots.
+
+## Part 5, Task 2
+Commands:
+export APP_ENV=staging
+echo "$APP_ENV"
+printenv APP_ENV
+# In a new terminal:
+echo "New terminal APP_ENV: [$APP_ENV]"
+printenv APP_ENV || echo "Not set in new terminal"
+
+Screenshot:
+![Part 5 Task 2](screenshots/p5t2.png)
+
+Explanation:
+`export APP_ENV=staging` defines the environment variable only in the current shell session and its child processes, so a newly opened independent terminal does not have it set. To make an environment variable permanent for a user, you add the `export` line to `~/.bashrc` (or `~/.profile` / `~/.zshrc` depending on the shell).
