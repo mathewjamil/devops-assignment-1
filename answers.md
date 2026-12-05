@@ -420,3 +420,63 @@ Screenshot:
 
 Explanation:
 `export APP_ENV=staging` defines the environment variable only in the current shell session and its child processes, so a newly opened independent terminal does not have it set. To make an environment variable permanent for a user, you add the `export` line to `~/.bashrc` (or `~/.profile` / `~/.zshrc` depending on the shell).
+# Part 6: Bash Scripting and Cron
+
+## Part 6, Task 1
+Script: `scripts/sys_report.sh`
+Output:
+Hostname: Ubuntu
+Date: 2026-12-05
+Current User: mathew_vbox
+Disk Usage of /:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        25G  7.0G   17G  31% /
+
+Explanation:
+`sys_report.sh` uses command substitution (`$(hostname)` and `$(date +%Y-%m-%d)`) to store the hostname and date in variables, then prints the hostname, date, current user (`$(whoami)`), and root disk usage (`df -h /`).
+
+## Part 6, Task 2
+Script: `scripts/backup_linux.sh`
+Output:
+=== Case 1: Normal Run ===
+Backup created: /home/mathew_vbox/assignment/backups/linux-2026-12-05-0730.tar.gz
+Exit code: 0
+linux/
+linux/data/
+linux/data/reports/
+linux/data/archive/
+linux/report.txt
+linux/run.sh
+linux/server.log
+=== Case 2: Missing Source Folder ===
+Error: Source folder /home/mathew_vbox/assignment/linux does not exist.
+Exit code: 1
+
+Explanation:
+`backup_linux.sh` checks whether `~/assignment/linux` exists; if missing, it prints an error to `stderr` and exits with code `1`. Otherwise, it creates `~/assignment/backups` if needed and archives `linux` into `linux-YYYY-MM-DD-HHMM.tar.gz`.
+
+## Part 6, Task 3
+Script: `scripts/site_check.sh`
+Output:
+=== Test 1: Apache2 Running ===
+OK
+Exit code: 0
+=== Test 2: Apache2 Stopped ===
+FAIL (000)
+Exit code: 1
+
+Explanation:
+`site_check.sh` fetches only the HTTP status code of `http://localhost` using `curl -s -o /dev/null -w "%{http_code}"`, prints `OK` with exit code `0` for `200`, or prints `FAIL (<code>)` and exits with code `1` otherwise.
+
+## Part 6, Task 4
+Crontab Entry and Log Output:
+*/2 * * * * /home/mathew_vbox/devops-assignment-1/scripts/site_check.sh >> /home/mathew_vbox/assignment/cron.log 2>&1
+OK
+OK
+
+Crontab Time Fields (Not Installed):
+- (a) Every day at 14:30: `30 14 * * *`
+- (b) Every Monday to Friday at 06:00: `0 6 * * 1-5`
+
+Explanation:
+Scheduled `site_check.sh` every 2 minutes using absolute paths and redirected both stdout and stderr (`2>&1`) to `~/assignment/cron.log`.
