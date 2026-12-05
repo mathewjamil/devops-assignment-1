@@ -259,3 +259,5 @@ e649481 Completed part 1 devops concepts
 
 Explanation:
 The empty GitHub repository is added as `origin` using SSH, pushed to `main` with `-u`, and verified with `git remote -v` and `git log --oneline` showing five commits across the assignment parts.
+
+# Part 6 Notes
