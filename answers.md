@@ -261,3 +261,92 @@ Explanation:
 The empty GitHub repository is added as `origin` using SSH, pushed to `main` with `-u`, and verified with `git remote -v` and `git log --oneline` showing five commits across the assignment parts.
 
 # Part 6 Notes
+# Part 4: Branching, Merge Conflicts and Pull Requests
+
+## Part 4, Task 1
+Commands:
+git checkout -b add-notes
+echo "# Notes" > notes.md
+git add notes.md
+git commit -m "Add notes.md on add-notes branch"
+echo "First DevOps note for Part 4." >> notes.md
+git add notes.md
+git commit -m "Update notes.md on add-notes branch"
+git checkout main
+git merge add-notes
+git branch -d add-notes
+git log --oneline --graph
+
+Output:
+Fast-forward
+ notes.md | 2 ++
+ 1 file changed, 2 insertions(+)
+Deleted branch add-notes (was a9e0263).
+* a9e0263 (HEAD -> main) Update notes.md on add-notes branch
+* 6dda2fb Add notes.md on add-notes branch
+* 1231f17 (origin/main) Complete Part 3: Git and GitHub
+
+Explanation:
+This merge was a fast-forward merge because `main` had no new commits after `add-notes` branched off, so Git simply moved the `main` branch pointer forward to `a9e0263` without creating a separate merge commit.
+
+## Part 4, Task 2
+Commands:
+echo "Hello from main" > greeting.txt
+git add greeting.txt
+git commit -m "Add greeting.txt on main"
+git checkout -b branch-a
+echo "Hello from A" > greeting.txt
+git add greeting.txt
+git commit -m "Change greeting in branch-a"
+git checkout main
+git checkout -b branch-b
+echo "Hello from B" > greeting.txt
+git add greeting.txt
+git commit -m "Change greeting in branch-b"
+git checkout main
+git merge branch-a
+git merge branch-b
+cat greeting.txt
+printf "Hello from A\nHello from B\n" > greeting.txt
+git add greeting.txt
+git commit -m "Resolve merge conflict in greeting.txt keeping both greetings"
+git branch -d branch-a branch-b
+
+Conflict File Output:
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
+
+Explanation:
+`<<<<<<< HEAD` marks the start of the current branch (`main`) version, `=======` separates the conflicting changes, and `>>>>>>> branch-b` marks the end of the incoming `branch-b` version. Git could not resolve the conflict automatically because both branches modified the same line with different text, requiring manual resolution to keep both greetings.
+
+## Part 4, Task 3
+Commands:
+git clone git@github.com:<PARTNER_USERNAME>/devops-assignment-1.git
+git checkout -b add-mathew-tip
+mkdir -p tips
+printf "Automate repetitive tasks early.\nKeep commits small and clear.\nTest changes before merging to main.\n" > tips/mathew.md
+git add tips/mathew.md
+git commit -m "Add DevOps tips from Mathew"
+git push -u origin add-mathew-tip
+
+Output:
+- My PR to Partner: <PENDING_PARTNER_SESSION_PR_LINK>
+- Partner's PR to Me: <PENDING_PARTNER_SESSION_PR_LINK>
+
+Explanation:
+Task 3 (partner fork, pull request creation, and code review/merge) will be completed together with the partner and added here before final submission.
+
+## Part 4, Task 4
+Commands:
+git add answers.md
+git commit -m "Start Part 6 section in answers.md, Closes #1"
+git push origin main
+
+Output:
+Closed Issue Link: https://github.com/mathewjamil/devops-assignment-1/issues/1 (closed in commit c96138f)
+
+Explanation:
+Created GitHub Issue #1 titled "Add Part 6 notes" with the `documentation` label and closed it automatically by pushing a commit to `main` whose message contained `Closes #1`[cite: 8].
