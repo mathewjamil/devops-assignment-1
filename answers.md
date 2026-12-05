@@ -260,7 +260,6 @@ e649481 Completed part 1 devops concepts
 Explanation:
 The empty GitHub repository is added as `origin` using SSH, pushed to `main` with `-u`, and verified with `git remote -v` and `git log --oneline` showing five commits across the assignment parts.
 
-# Part 6 Notes
 # Part 4: Branching, Merge Conflicts and Pull Requests
 
 ## Part 4, Task 1
@@ -344,7 +343,7 @@ Output:
 Closed Issue Link: https://github.com/mathewjamil/devops-assignment-1/issues/1 (closed in commit c96138f)
 
 Explanation:
-Created GitHub Issue #1 titled "Add Part 6 notes" with the `documentation` label and closed it automatically by pushing a commit to `main` whose message contained `Closes #1`[cite: 8].
+Created GitHub Issue #1 titled "Add Part 6 notes" with the `documentation` label and closed it automatically by pushing a commit to `main` whose message contained `Closes #1`.
 # Part 5: Services, Environment Variables and SSH
 
 ## Part 5, Task 1
@@ -380,41 +379,31 @@ Screenshot:
 
 Explanation:
 `export APP_ENV=staging` defines the environment variable only in the current shell session and its child processes, so a newly opened independent terminal does not have it set. To make an environment variable permanent for a user, you add the `export` line to `~/.bashrc` (or `~/.profile` / `~/.zshrc` depending on the shell).
-# Part 5: Services, Environment Variables and SSH
+## Part 5, Task 3
+Note: Partner machine was not reachable during this session, so `ssh localhost` on the Ubuntu VM was used as allowed by the instructions.
 
-## Part 5, Task 1
 Commands:
-sudo apt update && sudo apt install -y apache2
-sudo systemctl status apache2 --no-pager
-sudo systemctl stop apache2
-sudo systemctl is-active apache2 || true
-sudo systemctl status apache2 --no-pager
-sudo systemctl start apache2
-sudo systemctl enable apache2
-systemctl is-enabled apache2
-sudo journalctl -u apache2 --since today --no-pager
+ip -4 addr show scope global | awk '/inet / {print $2}' | cut -d/ -f1
+sudo apt update && sudo apt install -y openssh-server
+sudo systemctl enable --now ssh
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
+[ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519 -C "mathewjamil65@gmail.com" -f ~/.ssh/id_ed25519 -N ""
+ssh-copy-id -i ~/.ssh/id_ed25519.pub mathew_vbox@localhost
+ssh -o StrictHostKeyChecking=no mathew_vbox@localhost "echo 'Passwordless SSH login working'"
+printf "Hello from Mathew\n" > ~/hello-from-mathew.txt
+scp ~/hello-from-mathew.txt mathew_vbox@localhost:~/
+cat ~/.ssh/authorized_keys
 
-Screenshots:
-![Part 5 Task 1 - Stopped](screenshots/p5t1_stopped.png)
-![Part 5 Task 1 - Enabled and Logs](screenshots/p5t1.png)
+Output:
+10.0.2.15
+Number of key(s) added: 1
+Passwordless SSH login working
+hello-from-mathew.txt                                   100%   18     8.9KB/s   00:00    
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDWqhsIiw2tF8sfj5gTGJjwKBG8t9Gmnno8QlopC5NML mathewjamil65@gmail.com
 
 Explanation:
-`systemctl start` starts the `apache2` service immediately in the current running session, whereas `systemctl enable` configures `apache2` so it starts automatically on subsequent system boots.
+The **private key** (`~/.ssh/id_ed25519`) must always stay secret and must never be shared, whereas the **public key** (`~/.ssh/id_ed25519.pub`) can be safely placed in `~/.ssh/authorized_keys` on target machines. If a private key is exposed or shared, anyone who obtains it can authenticate as you and access any server or service where that public key is trusted.
 
-## Part 5, Task 2
-Commands:
-export APP_ENV=staging
-echo "$APP_ENV"
-printenv APP_ENV
-# In a new terminal:
-echo "New terminal APP_ENV: [$APP_ENV]"
-printenv APP_ENV || echo "Not set in new terminal"
-
-Screenshot:
-![Part 5 Task 2](screenshots/p5t2.png)
-
-Explanation:
-`export APP_ENV=staging` defines the environment variable only in the current shell session and its child processes, so a newly opened independent terminal does not have it set. To make an environment variable permanent for a user, you add the `export` line to `~/.bashrc` (or `~/.profile` / `~/.zshrc` depending on the shell).
 # Part 6: Bash Scripting and Cron
 
 ## Part 6, Task 1
