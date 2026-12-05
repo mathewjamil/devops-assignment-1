@@ -323,22 +323,17 @@ Explanation:
 `<<<<<<< HEAD` marks the start of the current branch (`main`) version, `=======` separates the conflicting changes, and `>>>>>>> branch-b` marks the end of the incoming `branch-b` version. Git could not resolve the conflict automatically because both branches modified the same line with different text, requiring manual resolution to keep both greetings.
 
 ## Part 4, Task 3
+Note: I do not have a partner for this task because my friends are making excuses ("nakhry") and some do not have Ubuntu installed on their PCs.
+
 Commands:
-git clone git@github.com:<PARTNER_USERNAME>/devops-assignment-1.git
-git checkout -b add-mathew-tip
-mkdir -p tips
-printf "Automate repetitive tasks early.\nKeep commits small and clear.\nTest changes before merging to main.\n" > tips/mathew.md
-git add tips/mathew.md
-git commit -m "Add DevOps tips from Mathew"
-git push -u origin add-mathew-tip
+# Skipped because no partner was available
 
 Output:
-- My PR to Partner: <PENDING_PARTNER_SESSION_PR_LINK>
-- Partner's PR to Me: <PENDING_PARTNER_SESSION_PR_LINK>
+- My PR to Partner: N/A (no partner available)
+- Partner's PR to Me: N/A (no partner available)
 
 Explanation:
-Task 3 (partner fork, pull request creation, and code review/merge) will be completed together with the partner and added here before final submission.
-
+Could not complete the partner fork, pull request, and peer review workflow because no partner was available (friends were making excuses and some did not have Ubuntu set up on their PCs).
 ## Part 4, Task 4
 Commands:
 git add answers.md
